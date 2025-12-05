@@ -1,0 +1,5 @@
+# Логи
+*.log
+# IDE
+.vscode/
+.idea/

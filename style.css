@@ -1,0 +1,205 @@
+@charset "utf-8";
+/* CSS Document */
+
+/* --- Mobile-first базовые стили --- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #555555 0%, #2e2e2e 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  color: #fff; /* сохраняем цвет шрифта */
+}
+
+a {
+  color: #4ade80;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+a:hover,
+a:focus {
+  color: #86efac;
+  outline: none;
+}
+
+header {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  background: #1f1f1f;
+  border-bottom: 2px solid #4ade80;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+}
+
+nav {
+  margin-top: 0.75rem;
+}
+
+nav a {
+  margin: 0 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+main {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border-left: 4px solid #4ade80;
+  padding-left: 0.5rem;
+}
+
+/* О себе */
+#about p {
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+/* Портфолио */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  justify-content: center;
+}
+
+.gallery-item {
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transform-origin: center top;
+  /* Добавлено transform: scale(1) для начала перехода */
+  transform: scale(1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.9;
+  background-color: #222;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.9);
+  /* Добавлено transform: scale(1) */
+  transform: scale(1);
+  transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.gallery-item.scale-in {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+  opacity: 1;
+}
+
+.gallery-item.scale-in img {
+  filter: brightness(1);
+  transform: scale(1.05);
+}
+
+/* Контакты */
+#contact p {
+  text-align: center;
+  font-size: 1rem;
+}
+
+#contact a {
+  font-weight: 600;
+  margin: 0 0.5rem;
+  display: inline-block;
+}
+
+/* --- Media queries для планшетов и ПК --- */
+@media (min-width: 640px) {
+  nav a {
+    font-size: 1rem;
+    margin: 0 0.75rem;
+  }
+  /* Оставляем 3 колонки */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  main {
+    padding: 0 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  header h1 {
+    font-size: 2.4rem;
+  }
+  /* Оставляем 3 колонки */
+  .gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  #about p {
+    font-size: 1.1rem;
+  }
+  #contact p {
+    font-size: 1.1rem;
+  }
+}
+
+footer {
+  background: #1f1f1f;
+  border-top: 2px solid #4ade80;
+  padding: 1rem 1rem;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+footer .footer-content p {
+  margin: 0.3rem 0;
+}
+
+footer a {
+  color: #4ade80;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s;
+  margin: 0 0.3rem;
+}
+
+footer a:hover,
+footer a:focus {
+  color: #86efac;
+  outline: none;
+}
